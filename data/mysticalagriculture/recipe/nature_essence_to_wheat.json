@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EE ",
+    "  E",
+    "   "
+  ],
+  "key": {
+    "E": "mysticalagriculture:nature_essence"
+  },
+  "result": {
+    "id": "minecraft:wheat",
+    "count": 8
+  }
+}

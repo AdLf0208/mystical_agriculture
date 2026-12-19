@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "mysticalagriculture:blocks/dirt_crop",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "mysticalagriculture:dirt_crop",
+                "state": {
+                  "age": "7"
+                }
+              },
+              "name": "mysticalagriculture:dirt_essence"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "mysticalagriculture:dirt_seeds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "mysticalagriculture:dirt_crop",
+        "state": {
+          "age": "7"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalagriculture:dirt_seeds"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 //! Mystical Agriculture for Horizon — slice 1: the inferium crop, its drops and its
-//! bone-meal refusal.
+//! bone-meal refusal; slice 8 adds the tier-1 stone crop, slice 9 the tier-1 dirt
+//! crop, slice 10 the tier-1 wood crop, slice 11 the tier-1 ice crop and slice 12 the
+//! tier-1 deepslate crop, slice 13 the tier-2 coal crop, slice 14 the tier-2 amethyst
+//! crop, slice 15 the tier-3 copper crop, slice 16
+//! the tier-3 iron crop, slice 17 the tier-3 obsidian crop, slice 18 the tier-3 nether
+//! quartz crop, slice 19 the tier-3 glowstone crop, slice 20 the tier-3 redstone crop
+//! and slice 21 the tier-3 sculk crop (all the generic
+//! `MysticalCropBlock` formula, [`runtime::harvest_resource`]); slice 29 adds the
+//! tier-2 nature crop.
 //!
 //! Upstream (see `FINDINGS.md`) is `MysticalCropBlock`/`InferiumCropBlock`: a crop on the
 //! wheat template whose `getDrops` rolls its own essence and seeds from the farmland under

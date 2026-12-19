@@ -4,12 +4,109 @@
 # content (the crop, its seeds, essence and ingots, their models, textures, recipes, loot).
 id = "mysticalagriculture"
 name = "Mystical Agriculture"
-# 0.2.1 is the slice-2 patch: the carried crop table now uses 26.3's loot dialect
+# 0.2.20 (slice 22): the tier-4 gold crop (gold_crop/gold_seeds/gold_essence,
+# the generic MysticalCropBlock formula), its seed recipe (material is the TAG
+# c:ingots/gold, declared by this package because 26.3 ships no c tags, E is
+# imperium essence because the crop is tier FOUR) and the jar's gold-essence
+# ring -> 4 gold ingots.
+# 0.2.19 (slice 21): the tier-3 sculk crop (sculk_crop/sculk_seeds/sculk_essence,
+# the generic MysticalCropBlock formula), its seed recipe (material is the ITEM
+# minecraft:sculk, E is tertium essence because the crop is tier THREE) and the
+# jar's five sculk-essence conversions (16 sculk / 3 catalyst / 2 sensor /
+# 2 shrieker / 12 vein).
+# 0.2.18 (slice 20): the tier-3 redstone crop (redstone_crop/redstone_seeds/
+# redstone_essence, the generic MysticalCropBlock formula), its seed recipe
+# (material is the TAG c:dusts/redstone, declared by this package because 26.3
+# ships no c tags, E is tertium essence because the crop is tier THREE) and its
+# redstone-essence ring -> 12 redstone.
+# 0.2.17 (slice 19): the tier-3 glowstone crop (glowstone_crop/glowstone_seeds/
+# glowstone_essence, the generic MysticalCropBlock formula), its seed recipe
+# (material is the TAG c:dusts/glowstone, declared by this package because 26.3
+# ships no c tags, E is tertium essence because the crop is tier THREE) and its
+# glowstone-essence ring -> 12 glowstone dust.
+# 0.2.16 (slice 18): the tier-3 nether quartz crop (nether_quartz_crop/
+# nether_quartz_seeds/nether_quartz_essence, the generic MysticalCropBlock
+# formula), its seed recipe (material is the TAG c:gems/quartz, declared by
+# this package because 26.3 ships no c tags, E is tertium essence because the
+# crop is tier THREE) and its nether-quartz-essence ring -> 12 quartz.
+# 0.2.14 (slice 16): the tier-3 iron crop (iron_crop/iron_seeds/iron_essence,
+# the generic MysticalCropBlock formula), its seed recipe (material is the TAG
+# c:ingots/iron, declared by this package because 26.3 ships no c tags, E is
+# tertium essence because the crop is tier THREE) and its iron-essence ring ->
+# 6 iron ingots.
+# 0.2.13 (slice 15): the tier-3 copper crop (copper_crop/copper_seeds/
+# copper_essence, the generic MysticalCropBlock formula), its seed recipe
+# (material is the ITEM minecraft:copper_ingot, E is tertium essence because
+# the crop is tier THREE) and its copper-essence ring -> 6 copper ingots.
+# 0.2.12 (slice 14): the tier-2 amethyst crop (amethyst_crop/amethyst_seeds/
+# amethyst_essence, the generic MysticalCropBlock formula), its seed recipe
+# (material is the ITEM minecraft:amethyst_shard, E is prudentium essence
+# because the crop is tier TWO) and its amethyst-essence ring -> 20 shards.
+# 0.2.11 (slice 13): the tier-2 coal crop (coal_crop/coal_seeds/coal_essence,
+# the generic MysticalCropBlock formula), its seed recipe (material is the ITEM
+# minecraft:coal, E is prudentium essence because the crop is tier TWO), its
+# coal-essence ring -> 12 coal, and the three coal-centred conversions it
+# unblocks (stone -> 20 stone, deepslate -> 20 deepslate, wood -> 12 charcoal).
+# 0.2.10 (slice 12): the tier-1 deepslate crop (deepslate_crop/deepslate_seeds/
+# deepslate_essence, the generic MysticalCropBlock formula), its seed recipe
+# (material is the ITEM minecraft:deepslate) and the jar's essence conversion to
+# 24 cobbled deepslate (the 20-deepslate one needed the coal essence this version carries).
+# 0.2.9 (slice 11): the tier-1 ice crop (ice_crop/ice_seeds/ice_essence, the generic
+# MysticalCropBlock formula) plus its seed recipe (material is the ITEM minecraft:ice)
+# and the jar's two ice-essence conversions (24 ice / 20 packed ice).
+# 0.2.8 (slice 10): the tier-1 wood crop (wood_crop/wood_seeds/wood_essence, the generic
+# MysticalCropBlock formula) plus its seed recipe (material is the TAG #minecraft:logs)
+# and the jar's eight wood-essence -> 16 logs conversions.
+# 0.2.7 (slice 9): the tier-1 dirt crop (dirt_crop/dirt_seeds/dirt_essence, the generic
+# MysticalCropBlock formula) plus its seed recipe and essence->24 dirt conversion.
+# 0.2.6 (slice 7): tier-5 supremium essence + supremium farmland (no supremium crop/seeds upstream). 0.2.5 (slice 6): tier-4 imperium essence + imperium farmland (no imperium crop/seeds upstream). 0.2.4 (slice 5): tier-3 tertium essence + tertium farmland. 0.2.3 (slice 4): tier-2 prudentium essence + prudentium farmland (the jar has
+# no prudentium crop/seeds — tiers 2-5 are essences, not crops). 0.2.2 (slice 3): re-cut at the campaign pin 7ec3f5b and adds tier-1 inferium
+# farmland (essence + vanilla farmland shapeless; silk touch gives itself, plain
+# breaks give dirt + a 1-in-4 essence). 0.2.1 is the slice-2 patch: the carried crop
+# table now uses 26.3's loot dialect
 # (singular `condition` + `match_block`, no `bonus_rolls`, integral `rolls`), which the
-# 1.21.1 array form made drop nothing; the package is re-pinned to the campaign's
-# 0a875da Nightly. 0.2.0 was the SDK-format version that superseded the retired
+# 1.21.1 array form made drop nothing. 0.2.0 was the SDK-format version that superseded the retired
 # `.hnmod` 0.1.0 (PR #886); the registry entry, the file name and the release must agree.
-version = "0.2.1"
+# 0.2.21 (slice 23): the tier-4 lapis lazuli crop (lapis_lazuli_crop/
+# lapis_lazuli_seeds/lapis_lazuli_essence, the generic MysticalCropBlock
+# formula), its seed recipe (material is the TAG c:gems/lapis, declared by this
+# package because 26.3 ships no c tags, E is imperium essence because the crop
+# is tier FOUR) and the jar's lapis-essence ring -> 12 lapis lazuli.
+# 0.2.22 (slice 24): the first tier-5 crop - diamond (diamond_crop/diamond_seeds/
+# diamond_essence, the generic MysticalCropBlock formula), its seed recipe
+# (material is the TAG c:gems/diamond, declared by this package because 26.3
+# ships no c tags, E is supremium essence because the crop is tier FIVE) and
+# the jar's full-3x3 diamond-essence conversion -> 1 diamond.
+# 0.2.23 (slice 25): the second tier-5 crop - emerald (emerald_crop/emerald_seeds/
+# emerald_essence, the generic MysticalCropBlock formula), its seed recipe
+# (material is the TAG c:gems/emerald, declared by this package because 26.3
+# ships no c tags, E is supremium essence because the crop is tier FIVE) and
+# the jar's full-3x3 emerald-essence conversion -> 1 emerald.
+# 0.2.24 (slice 26): the third tier-5 crop - netherite (netherite_crop/
+# netherite_seeds/netherite_essence, the generic MysticalCropBlock formula),
+# its seed recipe (material is the ITEM minecraft:netherite_ingot, so no c:
+# tag is declared; E is supremium essence because the crop is tier FIVE) and
+# the jar's eight-essence ring -> 1 netherite ingot.
+# 0.2.25 (slice 28): the tier-3 prismarine crop (prismarine_crop/prismarine_seeds/
+# prismarine_essence, the generic MysticalCropBlock formula), its material is the
+# mod's own ITEM mysticalagriculture:prismarine_agglomeratio (carried, with its
+# 2 prismarine crystals + 2 prismarine shards craft), its seed recipe (E is
+# tertium essence because the crop is tier THREE) and the jar's two
+# prismarine-essence conversions (diagonal -> 8 crystals, top row -> 8 shards).
+# 0.2.24 (slice 26): the third tier-5 crop - netherite (netherite_crop/
+# netherite_seeds/netherite_essence, the generic MysticalCropBlock formula),
+# its seed recipe (material is the ITEM minecraft:netherite_ingot, so no c:
+# tag is declared; E is supremium essence because the crop is tier FIVE) and
+# the jar's eight-essence ring -> 1 netherite ingot.
+# 0.2.26 (slice 29): the tier-2 nature crop (nature_crop/nature_seeds/
+# nature_essence, the generic MysticalCropBlock formula), its material is the
+# mod's own ITEM mysticalagriculture:nature_agglomeratio (carried, with its
+# 2x2 pumpkin/potato/cactus/sugar-cane craft), its seed recipe (E is
+# prudentium essence because the crop is tier TWO) and the jar's
+# nature-only essence conversions (apple, bamboo, beetroot, cactus, carrot,
+# cocoa beans, lily pad, melon, potato, pumpkin, sugar cane, vine, wheat,
+# poisonous potato).
+version = "0.2.26"
 description = """A port of Mystical Agriculture for Horizon: the inferium crop and the essence loop
 around it. Inferium seeds plant mysticalagriculture:inferium_crop on farmland, it grows through
 the wheat template's ages 0..7 on random ticks, and a harvest drops the jar's own essence and
@@ -17,7 +114,15 @@ seeds — one seed below age 7, and at age 7 the tier's essence plus a farmland-
 seed — from the block under it rather than the rolled table. Bone meal is spent and refused on
 every Mystical Agriculture crop, as upstream. The two recipes (seeds from 8 essence and a wheat
 seed, an inferium ingot from a prosperity ingot and 2 essence) are carried with the crop's
-assets. Tiers 2–5, the essence farmlands, the ~120 other crops, the machines (infuser,
+assets. Tier-1 inferium farmland is included (crafted from essence + vanilla farmland;
+silk touch gives itself back, a plain break gives dirt and a 1-in-4 essence).
+Tier-2 prudentium, tier-3 tertium, tier-4 imperium and tier-5 supremium essence/farmland are included the same way
+(there are no tier crops or seeds upstream beyond inferium — tiers 2–5 are essences).
+The tier-1 stone, dirt, wood, ice and deepslate crops are included with their seeds and essence,
+as are the tier-2 coal and amethyst crops and the tier-3 copper, iron, obsidian,
+nether quartz, glowstone, redstone, sculk and prismarine crops, and the tier-4 gold and lapis lazuli crops,
+and the tier-5 diamond, emerald and netherite crops.
+The ~120 other crops, cruxes, the machines (infuser,
 reprocessor, seed reprocessor, growth accelerators), tools, armour and mob souls are recorded
 gaps."""
 authors = ["BlakeBr0", "AdLf0208"]
@@ -38,5 +143,5 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "0a875da91dbb0fdcb7ba8c42c11341aa229af51a"
+horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
