@@ -1,5 +1,11 @@
 # Validation
 
+Current state (0.2.26, slice 29): the hosted pipeline on
+`test/github-actions-mysticalagriculture` is the acceptance ladder; the newest
+run and its `EXIT:` lines are recorded in `notes.md` §Slice 29 (the tier-2
+nature crop), with the package digest deployed from the verified build.
+The table below is slice 2's own record (0.2.1), kept as history.
+
 Slice 2 of the port, validated on Linux with rustc 1.97.0 at the campaign pin
 **SDK nightly `0a875da91dbb0fdcb7ba8c42c11341aa229af51a`** / horizon-mixins
 `e59da9094f0c2fdda6c627fe9eff22dec6a906f0` (`[native]` in `horizon-mod.toml`),

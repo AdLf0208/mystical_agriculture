@@ -1,8 +1,8 @@
 # Mystical Agriculture for Horizon — slice 1
 
 A clean-room Rust port of **Mystical Agriculture 1.21.1-8.0.29**
-(`BlakeBr0/MysticalAgriculture`, MIT) for Horizon 26.3 on the SDK nightly
-`0a875da91dbb0fdcb7ba8c42c11341aa229af51a` with horizon-mixins `e59da909…`.
+(`BlakeBr0/MysticalAgriculture`, MIT) for Horizon 26.3 at the campaign pin
+`7ec3f5b46c2cd06bff377e8080bffef3e7edff19` with horizon-mixins `e59da909…`.
 
 This first slice is the **inferium crop/essence loop**: inferium seeds plant
 `mysticalagriculture:inferium_crop` on farmland, it grows through the wheat
@@ -14,6 +14,18 @@ upstream. The rest of the mod is a planned gap list (`notes.md`).
 Slice 2 (0.2.1) put the carried crop loot table in 26.3's own dialect and ran the
 package in game at the campaign pin; `notes.md` §Slice 2 records it.
 
+Slices 3-29 followed at the campaign pin `7ec3f5b`: the five essence farmlands
+(inferium through supremium), the tier-1 stone, dirt, wood, ice and deepslate
+crops with their seeds, essence and carried seed/conversion recipes, the
+tier-2 coal, amethyst and nature crops, the tier-3 copper, iron, obsidian, nether
+quartz, glowstone, redstone, sculk and prismarine crops, the tier-4 gold and lapis lazuli
+crops and the tier-5 diamond, emerald and netherite crops (the iron, nether quartz,
+glowstone, redstone, gold, lapis, diamond and emerald seed recipes read
+`#c:...` tags, declared by this package as 26.3 ships no `c` tags; prismarine's
+and nature's materials are the mod's own carried agglomeratio items).
+`notes.md` carries each slice's gate, evidence and coverage table; the
+machines and the remaining crops are still the gap list.
+
 ## One package (the SDK format)
 
 ```text
@@ -22,7 +34,7 @@ mysticalagriculture.hmod        # the deliverable, built by `cargo horizon-mod b
   Cargo.toml                    # one crate; depends on horizon-mod-api from .horizon/sdk/
   src/lib.rs                    # the one impl Hooks: register + loot_drops
   src/support.rs                # the crop's BlockPart (bone meal) and the loot hook's glue
-  src/runtime.rs                # the pure rules (9 tests), byte-identical to the 0.1.0 file
+  src/runtime.rs                # the pure rules (15 tests), no game types
   assets/mysticalagriculture/   # models, textures, blockstate, item definitions, lang
   data/mysticalagriculture/     # block/item declarations, recipes, the fallback loot table
   LICENSE, LICENSE-NOTICE.md, README.md
@@ -43,7 +55,7 @@ CARGO_INCREMENTAL=0 cargo test
 CARGO_INCREMENTAL=0 cargo clippy --all-targets -- -D warnings && cargo fmt --check
 rm -f Cargo.lock && CARGO_INCREMENTAL=0 cargo horizon-mod build
 cargo horizon-mod check target/horizon-mod/mysticalagriculture.hmod
-cargo horizon-mod fits target/horizon-mod/mysticalagriculture.hmod --build 0a875da
+cargo horizon-mod fits target/horizon-mod/mysticalagriculture.hmod --build 7ec3f5b
 
 # the carried content still matches the jar, and it is 26.3-spelled
 python3 tools/carry_content.py --check
