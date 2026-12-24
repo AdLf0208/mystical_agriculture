@@ -392,6 +392,11 @@ pub const TERTIUM_GROWTH_ACCELERATOR: &str = "mysticalagriculture:tertium_growth
 /// argument (`ModBlocks.java:78`).
 pub const TERTIUM_GROWTH_ACCELERATOR_RANGE: i32 = 27;
 
+pub const IMPERIUM_GROWTH_ACCELERATOR: &str = "mysticalagriculture:imperium_growth_accelerator";
+/// The imperium accelerator's range: `GrowthAcceleratorBlock(36, …)`'s first
+/// argument (`ModBlocks.java:79`).
+pub const IMPERIUM_GROWTH_ACCELERATOR_RANGE: i32 = 36;
+
 /// The scan range of a growth accelerator by its block id: upstream gives each
 /// tier block its own constructor argument (9, 18, 27, 36, 45, 54), so the range
 /// travels with the block, never as one shared constant. `None` for a block
@@ -402,6 +407,7 @@ pub fn accelerator_range(block: &str) -> Option<i32> {
         GROWTH_ACCELERATOR => Some(GROWTH_ACCELERATOR_RANGE),
         PRUDENTIUM_GROWTH_ACCELERATOR => Some(PRUDENTIUM_GROWTH_ACCELERATOR_RANGE),
         TERTIUM_GROWTH_ACCELERATOR => Some(TERTIUM_GROWTH_ACCELERATOR_RANGE),
+        IMPERIUM_GROWTH_ACCELERATOR => Some(IMPERIUM_GROWTH_ACCELERATOR_RANGE),
         _ => None,
     }
 }
@@ -828,6 +834,21 @@ mod tests {
     }
 
     #[test]
+    fn the_imperium_accelerator_scans_a_column_two_to_thirty_eight_blocks_above() {
+        // ModBlocks.java:79 GrowthAcceleratorBlock(36, …): betweenClosed(pos.above(2),
+        // pos.offset(0, range + 2, 0)) -> a vertical column y+2 ..= y+38 (37 cells).
+        // The range is read back through the block table, as the ticking part does.
+        let range = accelerator_range("mysticalagriculture:imperium_growth_accelerator")
+            .expect("the imperium accelerator block has a range");
+        let offsets = scan_offsets(range);
+        assert_eq!(offsets.clone(), 2..=38);
+        assert_eq!(offsets.count(), 37);
+        // A crop at 38 is in range, one at 39 is not.
+        assert_eq!(first_target(range, |offset| offset == 38), Some(38));
+        assert_eq!(first_target(range, |offset| offset == 39), None);
+    }
+
+    #[test]
     fn each_accelerator_tier_reads_its_own_range() {
         // The range is the block's own constructor argument, not one shared constant.
         assert_eq!(
@@ -841,6 +862,10 @@ mod tests {
         assert_eq!(
             accelerator_range(TERTIUM_GROWTH_ACCELERATOR),
             Some(TERTIUM_GROWTH_ACCELERATOR_RANGE)
+        );
+        assert_eq!(
+            accelerator_range("mysticalagriculture:imperium_growth_accelerator"),
+            Some(36)
         );
         assert_ne!(
             PRUDENTIUM_GROWTH_ACCELERATOR_RANGE,

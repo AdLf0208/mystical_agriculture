@@ -130,6 +130,7 @@ struct Ids {
     growth_accelerator: BlockKey,
     prudentium_growth_accelerator: BlockKey,
     tertium_growth_accelerator: BlockKey,
+    imperium_growth_accelerator: BlockKey,
 }
 
 static IDS: OnceLock<Ids> = OnceLock::new();
@@ -241,6 +242,7 @@ pub(super) fn register(r: &mut dyn Registrar) {
         growth_accelerator: r.block_key(runtime::GROWTH_ACCELERATOR),
         prudentium_growth_accelerator: r.block_key(runtime::PRUDENTIUM_GROWTH_ACCELERATOR),
         tertium_growth_accelerator: r.block_key(runtime::TERTIUM_GROWTH_ACCELERATOR),
+        imperium_growth_accelerator: r.block_key(runtime::IMPERIUM_GROWTH_ACCELERATOR),
     };
     r.block_part(ids.crop, Crop);
     // The generic resource crops (stone, dirt, wood, ice, deepslate, coal, amethyst, copper, iron, obsidian, nether quartz, glowstone, redstone, sculk, gold, lapis lazuli, diamond, emerald, netherite, prismarine, nature, dye, nether, coral, honey, end, experience, air, earth, water, fire)
@@ -281,6 +283,7 @@ pub(super) fn register(r: &mut dyn Registrar) {
     r.block_part(ids.growth_accelerator, Accelerator);
     r.block_part(ids.prudentium_growth_accelerator, Accelerator);
     r.block_part(ids.tertium_growth_accelerator, Accelerator);
+    r.block_part(ids.imperium_growth_accelerator, Accelerator);
     let _ = IDS.set(ids);
 }
 

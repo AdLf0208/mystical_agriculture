@@ -26,10 +26,10 @@ the soulium material line (ore, blocks and dust/ingot/gemstone/nugget chain),
 the prosperity material line (ore, deepslate ore, blocks, shard/nugget and
 their crafts), the inferium ore pair (inferium ore and deepslate inferium ore)
 and the inferium material chain (storage blocks, gemstone/nugget and their
-crafts), plus the inferium, prudentium and tertium growth accelerators - the
+crafts), plus the inferium, prudentium, tertium and imperium growth accelerators - the
 port's machines, plain blocks with a self-rescheduling scheduled tick that step
-the first bonemealable block in the column above them (9, 18 and 27 blocks;
-the prudentium and tertium gemstones are carried with their recipes)
+the first bonemealable block in the column above them (9, 18, 27 and 36 blocks;
+the prudentium, tertium and imperium gemstones are carried with their recipes)
 (the iron, nether quartz,
 glowstone, redstone, gold, lapis, diamond and emerald seed recipes read
 `#c:...` tags, declared by this package as 26.3 ships no `c` tags; prismarine's,

@@ -151,5 +151,7 @@
   "block.mysticalagriculture.prudentium_growth_accelerator": "Prudentium Growth Accelerator",
   "item.mysticalagriculture.prudentium_gemstone": "Prudentium Gemstone",
   "block.mysticalagriculture.tertium_growth_accelerator": "Tertium Growth Accelerator",
-  "item.mysticalagriculture.tertium_gemstone": "Tertium Gemstone"
+  "item.mysticalagriculture.tertium_gemstone": "Tertium Gemstone",
+  "block.mysticalagriculture.imperium_growth_accelerator": "Imperium Growth Accelerator",
+  "item.mysticalagriculture.imperium_gemstone": "Imperium Gemstone"
 }

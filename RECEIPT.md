@@ -1,11 +1,11 @@
-# Package receipt — mysticalagriculture 0.2.44
+# Package receipt — mysticalagriculture 0.2.45
 
 | field | value |
 |---|---|
-| version | `0.2.44` |
+| version | `0.2.45` |
 | file | `mysticalagriculture.hmod` |
-| bytes | 358,945 |
-| sha256 | `2640bb0f4f334c9e1c1411e00375f9f380fb6470a712c15ffbb238bf6541dc32` |
+| bytes | 363,829 |
+| sha256 | `3e6c8c0380c0227757cccefa55b9b04de4c04dd8787838715d43a23c303f6015` |
 | source | this tag — the tree here is the source that produced the archive |
 | game | 26.3 |
 | horizon | `ee172b7b26ebc080a62d0914363e5e3c4de68c84` |
