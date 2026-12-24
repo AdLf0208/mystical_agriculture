@@ -1,5 +1,22 @@
 # Mystical Agriculture 8.0.29 — upstream findings (slice 1: inferium)
 
+## Slice 43 — the inferium ore pair
+
+`ModBlocks.java:84/85` register `inferium_ore` as
+`BaseOreBlock(SoundType.STONE, 3.0F, 3.0F, 2, 5)` and `deepslate_inferium_ore`
+as `BaseOreBlock(SoundType.DEEPSLATE, 4.5F, 3.0F, 2, 5)` (hardness, blast
+resistance, then the 2..5 break-experience range). The jar's data files give
+the rest: both `loot_table/blocks/*_inferium_ore.json` drop the ore itself
+under a silk-touch `match_tool` predicate, else `inferium_essence` with a
+uniform `set_count` **2..4**, `apply_bonus` fortune `ore_drops` and
+`explosion_decay`; `recipe/inferium_essence_smelted.json` smelts the
+`c:ores/inferium` tag to one essence (0.1 xp, 200 ticks);
+`data/c/tags/{block,item}/ores/inferium.json` hold both ores; the ores are
+`mineable/pickaxe` and `needs_stone_tool` members. The worldgen (a
+`neoforge/biome_modifier` plus configured/placed features) stays a gap, and the
+2..5 break experience is not expressible at this pin (name-based over vanilla
+ids), exactly like the prosperity and soulium ores.
+
 Read from `BlakeBr0/MysticalAgriculture`, branch `1.21`, commit
 `f38a092852538905de72a999f462936b71181554` (`Release 8.0.29`). Behaviour only;
 the Rust is a clean-room rewrite (see `notes.md`).
@@ -78,6 +95,42 @@ reprocessor, soul jars), tools/armor/weapons, the infusion/enchantment system,
 mob soul collection, ore worldgen, Patchouli guide, config, and the Jade/Curios
 integrations. The jar also depends on BlakeBr0's `cucumber` library, which this
 rewrite does not need.
+
+## Slice 8 — the stone crop (generic resource crop)
+
+Stone (`ModCrops.java:29`, tier ONE, material `minecraft:stone`) is registered
+by `CropRegistry` as a plain `MysticalCropBlock` (`CropRegistry.java:126`),
+unlike inferium's dedicated `InferiumCropBlock`. Its drops therefore follow
+`MysticalCropBlock.getDrops` (`MysticalCropBlock.java:62-103`): ripe = 1
+essence item (`stone_essence`) plus a second on the secondary chance
+(`Crop.java:404-414`), 1 seed plus a second on the same chance (config
+`secondarySeedDrops`, default true), and a 10% `fertilized_essence` we do not
+yet carry. On plain farmland the chance is 0, so ripe stone deterministically
+drops 1 `stone_essence` + 1 `stone_seeds`; `minecraft:stone` is only its
+crafting material. Its seed recipe (`seed/crafting/stone.json`, `MEM/ESE/MEM`)
+resolves through `CropComponentIngredient` to 4 tier essence
+(`inferium_essence`), 4 material (`minecraft:stone`) and 1 type seed
+(`prosperity_seed_base`).
+
+## Slice 11 — the ice crop (generic resource crop)
+
+Ice (`ModCrops.java:32`, tier ONE, material `LazyIngredient.item("minecraft:ice")`
+— an **item**, unlike wood's `#minecraft:logs` tag) is registered by
+`CropRegistry` as a plain `MysticalCropBlock` (`CropRegistry.java:126`), so its
+drops follow the same generic formula as stone/dirt/wood: ripe = 1
+`ice_essence` plus a second on the secondary chance, 1 `ice_seeds` plus a second
+on the same chance; `minecraft:ice` is only its crafting material.
+
+The jar's ice files (per-file inventory in the gate log): the crop blockstate and
+mature model, the essence/seeds item models and textures, the flower texture,
+`recipe/seed/crafting/ice.json` (`MEM/ESE/MEM`), and two essence conversions:
+`recipe/essence/minecraft/ice.json` (`EEE/E E/EEE`, 8 essence -> 24 ice) and
+`packed_ice.json` (full 3x3, 9 essence -> 20 packed ice). The seed recipe
+resolves through `CropComponentIngredient` to 4 `inferium_essence` (:70), 4
+`minecraft:ice` (:72) and 1 `prosperity_seed_base` (:71). The jar ships no
+`ice_crop` loot table (drops are code), so the port generates the plain-farmland
+fallback like the other crops'. The infusion and reprocessor seed recipes stay
+`blocked(custom recipe type)` until the machines are ported.
 
 ## How the rewrite differs (and why)
 

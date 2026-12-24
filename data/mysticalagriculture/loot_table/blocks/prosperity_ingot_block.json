@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalagriculture:prosperity_ingot_block"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mysticalagriculture:blocks/prosperity_ingot_block"
+}

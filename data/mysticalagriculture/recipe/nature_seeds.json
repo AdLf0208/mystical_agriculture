@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "M": "mysticalagriculture:nature_agglomeratio",
+    "E": "mysticalagriculture:prudentium_essence",
+    "S": "mysticalagriculture:prosperity_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:nature_seeds",
+    "count": 1
+  }
+}

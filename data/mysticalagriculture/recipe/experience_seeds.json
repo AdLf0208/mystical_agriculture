@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "M": {
+      "type": "mysticalagriculture:experience_capsule",
+      "xp": 1200
+    },
+    "E": "mysticalagriculture:imperium_essence",
+    "S": "mysticalagriculture:prosperity_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:experience_seeds",
+    "count": 1
+  }
+}

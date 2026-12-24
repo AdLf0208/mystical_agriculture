@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E E",
+    " D ",
+    "E E"
+  ],
+  "key": {
+    "E": "mysticalagriculture:coral_essence",
+    "D": "#c:dyes/pink"
+  },
+  "result": {
+    "id": "minecraft:brain_coral_fan",
+    "count": 6
+  }
+}

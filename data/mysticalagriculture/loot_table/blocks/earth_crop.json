@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "mysticalagriculture:blocks/earth_crop",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "mysticalagriculture:earth_crop",
+                "state": {
+                  "age": "7"
+                }
+              },
+              "name": "mysticalagriculture:earth_essence"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "mysticalagriculture:earth_seeds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "mysticalagriculture:earth_crop",
+        "state": {
+          "age": "7"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalagriculture:earth_seeds"
+        }
+      ]
+    }
+  ]
+}

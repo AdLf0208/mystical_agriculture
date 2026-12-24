@@ -6,10 +6,10 @@
 #
 # Cargo's name and version are not the mod's identity: horizon-mod.toml is.
 name = "mysticalagriculture"
-version = "0.2.1"
+version = "0.2.44"
 edition = "2024"
 license = "MIT"
-description = "Mystical Agriculture for Horizon: the inferium crop, its drops and its bone-meal refusal"
+description = "Mystical Agriculture for Horizon: the inferium crop, its drops, its growth accelerators and its bone-meal refusal"
 publish = false
 
 [dependencies]

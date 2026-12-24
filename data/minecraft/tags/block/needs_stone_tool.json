@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalagriculture:soulium_ingot_block",
+    "mysticalagriculture:prosperity_ingot_block",
+    "mysticalagriculture:inferium_ore",
+    "mysticalagriculture:deepslate_inferium_ore",
+    "mysticalagriculture:inferium_ingot_block"
+  ]
+}

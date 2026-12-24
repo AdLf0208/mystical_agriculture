@@ -1,0 +1,30 @@
+name: Mystical Agriculture (SDK package)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned Rust toolchain
+        # sdk.json declares rust 1.99.1 for the pin this port targets.
+        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+      - name: Install the Horizon mod tool
+        run: cargo install --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+      - name: Fetch the pinned SDK and the crate dependencies
+        run: cargo horizon-mod hooks loot_drops >/dev/null
+      - name: Compile and test the crate (also writes Cargo.lock)
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+      - name: Build and check the package
+        # The lock must go: a packed Cargo.lock changes the artifact (notes.md trap 5).
+        run: |
+          rm -f Cargo.lock
+          cargo horizon-mod build
+          cargo horizon-mod check target/horizon-mod/mysticalagriculture.hmod
+          cargo horizon-mod fits target/horizon-mod/mysticalagriculture.hmod --build nightly

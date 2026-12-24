@@ -1,8 +1,8 @@
 # Mystical Agriculture for Horizon — slice 1
 
 A clean-room Rust port of **Mystical Agriculture 1.21.1-8.0.29**
-(`BlakeBr0/MysticalAgriculture`, MIT) for Horizon 26.3 on the SDK nightly
-`0a875da91dbb0fdcb7ba8c42c11341aa229af51a` with horizon-mixins `e59da909…`.
+(`BlakeBr0/MysticalAgriculture`, MIT) for Horizon 26.4.1 at the campaign pin
+`ee172b7b26ebc080a62d0914363e5e3c4de68c84` with horizon-mixins `4b21053b…`.
 
 This first slice is the **inferium crop/essence loop**: inferium seeds plant
 `mysticalagriculture:inferium_crop` on farmland, it grows through the wheat
@@ -14,15 +14,38 @@ upstream. The rest of the mod is a planned gap list (`notes.md`).
 Slice 2 (0.2.1) put the carried crop loot table in 26.3's own dialect and ran the
 package in game at the campaign pin; `notes.md` §Slice 2 records it.
 
+Slices 3-46 followed at the earlier campaign pins (`7ec3f5b` from slice 3,
+`c666da0` from slice 44), and slice 47 (0.2.44) runs at the current pin
+`ee172b7` (game 26.4.1): the five essence farmlands
+(inferium through supremium), the tier-1 stone, dirt, wood, ice and deepslate
+crops with their seeds, essence and carried seed/conversion recipes, the
+tier-2 coal, amethyst, nature, dye, nether, coral and honey crops, the tier-3 copper, iron, obsidian, nether
+quartz, glowstone, redstone, sculk and prismarine crops, the tier-4 end, gold, lapis lazuli, experience and soulium
+crops, the tier-5 diamond, emerald and netherite crops and the four ELEMENTAL crops, air, earth, water and fire,
+the soulium material line (ore, blocks and dust/ingot/gemstone/nugget chain),
+the prosperity material line (ore, deepslate ore, blocks, shard/nugget and
+their crafts), the inferium ore pair (inferium ore and deepslate inferium ore)
+and the inferium material chain (storage blocks, gemstone/nugget and their
+crafts), plus the inferium, prudentium and tertium growth accelerators - the
+port's machines, plain blocks with a self-rescheduling scheduled tick that step
+the first bonemealable block in the column above them (9, 18 and 27 blocks;
+the prudentium and tertium gemstones are carried with their recipes)
+(the iron, nether quartz,
+glowstone, redstone, gold, lapis, diamond and emerald seed recipes read
+`#c:...` tags, declared by this package as 26.3 ships no `c` tags; prismarine's,
+nature's, dye's, nether's, coral's, honey's and end's materials are the mod's own carried agglomeratio items; experience's is the component-carrying experience capsule, whose XP component this package declares).
+`notes.md` carries each slice's gate, evidence and coverage table; the
+machines and the remaining crops are still the gap list.
+
 ## One package (the SDK format)
 
 ```text
 mysticalagriculture.hmod        # the deliverable, built by `cargo horizon-mod build`
   horizon-mod.toml              # the only manifest: id/version/api/side + [native] pins
   Cargo.toml                    # one crate; depends on horizon-mod-api from .horizon/sdk/
-  src/lib.rs                    # the one impl Hooks: register + loot_drops
+  src/lib.rs                    # the one impl Hooks: register, component_types, the ingredient hooks + loot_drops
   src/support.rs                # the crop's BlockPart (bone meal) and the loot hook's glue
-  src/runtime.rs                # the pure rules (9 tests), byte-identical to the 0.1.0 file
+  src/runtime.rs                # the pure rules (24 tests), no game types
   assets/mysticalagriculture/   # models, textures, blockstate, item definitions, lang
   data/mysticalagriculture/     # block/item declarations, recipes, the fallback loot table
   LICENSE, LICENSE-NOTICE.md, README.md
@@ -32,32 +55,26 @@ mysticalagriculture.hmod        # the deliverable, built by `cargo horizon-mod b
 The carried files come from the exact ATM10 jar through
 [`tools/carry_content.py`](tools/carry_content.py) (`--check` proves the tree still
 matches); [`tools/data_shape.py`](tools/data_shape.py) checks the returned recipes
-and loot tables against 26.3's dialect. Local-only until publishing is approved
+and loot tables against the 26.3-compatible dialect. Local-only until publishing is approved
 (ARCHITECTURE.md §8).
 
 ## Run it
 
-```sh
-# the pure runtime, the lints and the package
-CARGO_INCREMENTAL=0 cargo test
-CARGO_INCREMENTAL=0 cargo clippy --all-targets -- -D warnings && cargo fmt --check
-rm -f Cargo.lock && CARGO_INCREMENTAL=0 cargo horizon-mod build
-cargo horizon-mod check target/horizon-mod/mysticalagriculture.hmod
-cargo horizon-mod fits target/horizon-mod/mysticalagriculture.hmod --build 0a875da
+The whole slice pipeline (fmt/clippy/tests, the package built twice byte-identical,
+`check`/`fits`, the full e2e with the inverted SELFTEST leg) runs hosted:
 
-# the carried content still matches the jar, and it is 26.3-spelled
+```sh
+ports/tools/gh-slice.sh prepare mysticalagriculture   # branch test/github-actions-mysticalagriculture
+ports/tools/gh-slice.sh dispatch mysticalagriculture  # run id
+ports/tools/gh-slice.sh watch-bg mysticalagriculture <run-id>
+ports/tools/gh-slice.sh await mysticalagriculture <run-id>
+ports/tools/gh-slice.sh mirror mysticalagriculture <run-id>   # logs, shots, the verified .hmod
+
+# the carried content still matches the jar, and it is 26.3-spelled (host-side checks)
 python3 tools/carry_content.py --check
 python3 tools/data_shape.py --data data
-
-# the in-game legs: build the game once, then the native leg and the table leg
-ports/tools/launcher-game.sh build mysticalagriculture
-eval "$(ports/tools/launcher-game.sh env mysticalagriculture)"
-tools/e2e.sh                  # native: SELFTEST=1 must exit 1
-TABLE=1 tools/e2e.sh          # the carried table rolled without the code
-TABLE=1 SELFTEST=1 tools/e2e.sh   # must exit 1
 ```
 
-`build-slot.sh` and `tools/horizon.py` belonged to the retired `.hnmod` ladder;
-this layout runs the new tool directly (see `AGENTS.md`). See `notes.md` for the
+No host-side cargo/build/test/e2e runs (see `AGENTS.md`). See `notes.md` for the
 approach, the migration recipe, deviations, gaps and the verification table, and
 `FINDINGS.md` for the upstream behaviour read.

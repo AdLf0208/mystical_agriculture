@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EDE",
+    "EEE"
+  ],
+  "key": {
+    "E": "mysticalagriculture:coral_essence",
+    "D": "#c:dyes/red"
+  },
+  "result": {
+    "id": "minecraft:fire_coral_block",
+    "count": 12
+  }
+}

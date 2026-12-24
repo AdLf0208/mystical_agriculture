@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "mysticalagriculture:blocks/diamond_crop",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "mysticalagriculture:diamond_crop",
+                "state": {
+                  "age": "7"
+                }
+              },
+              "name": "mysticalagriculture:diamond_essence"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "mysticalagriculture:diamond_seeds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "mysticalagriculture:diamond_crop",
+        "state": {
+          "age": "7"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalagriculture:diamond_seeds"
+        }
+      ]
+    }
+  ]
+}

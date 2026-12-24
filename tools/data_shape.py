@@ -60,7 +60,13 @@ def recipe_offenders(recipe: dict) -> list[str]:
         values = list(recipe.get("key", {}).values())
     else:
         values = list(recipe.get("ingredients", []))
-    return [json.dumps(value) for value in values if not isinstance(value, str)]
+    # A typed object is an ingredient kind the pin's crafting parser reads by
+    # its `type` (e.g. `neoforge:components` for a component-carrying stack, the
+    # experience capsule); the 1.21.1 form this checks for is the *untyped*
+    # `{"item": …}` / `{"tag": …}` object 26.3 no longer reads.
+    return [json.dumps(value) for value in values
+            if not isinstance(value, str)
+            and not (isinstance(value, dict) and "type" in value)]
 
 
 def condition_offenders(value, where: str) -> list[str]:

@@ -1,0 +1,7 @@
+{
+  "template": "minecraft:glass_bottle",
+  "max_stack_size": 1,
+  "components": {
+    "mysticalagriculture:experience_capsule": 0
+  }
+}
