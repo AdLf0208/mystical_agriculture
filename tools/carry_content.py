@@ -569,9 +569,17 @@ VERBATIM = [
     "assets/mysticalagriculture/textures/block/imperium_growth_accelerator.png",
     "assets/mysticalagriculture/models/item/imperium_gemstone.json",
     "assets/mysticalagriculture/textures/item/imperium_gemstone.png",
+    # Supremium accelerator (slice 49): the same four asset shapes at tier 5, plus
+    # the supremium gemstone item (its model and texture) its recipe centre reads.
+    "assets/mysticalagriculture/blockstates/supremium_growth_accelerator.json",
+    "assets/mysticalagriculture/models/block/supremium_growth_accelerator.json",
+    "assets/mysticalagriculture/models/item/supremium_growth_accelerator.json",
+    "assets/mysticalagriculture/textures/block/supremium_growth_accelerator.png",
+    "assets/mysticalagriculture/models/item/supremium_gemstone.json",
+    "assets/mysticalagriculture/textures/item/supremium_gemstone.png",
 ]
 
-ITEMS = ["inferium_seeds", "inferium_essence", "inferium_ingot", "prosperity_ingot", "prudentium_essence", "tertium_essence", "imperium_essence", "supremium_essence", "stone_seeds", "stone_essence", "prosperity_seed_base", "dirt_seeds", "dirt_essence", "wood_seeds", "wood_essence", "ice_seeds", "ice_essence", "deepslate_seeds", "deepslate_essence", "coal_seeds", "coal_essence", "amethyst_seeds", "amethyst_essence", "copper_seeds", "copper_essence", "iron_seeds", "iron_essence", "obsidian_seeds", "obsidian_essence", "nether_quartz_seeds", "nether_quartz_essence", "glowstone_seeds", "glowstone_essence", "redstone_seeds", "redstone_essence", "sculk_seeds", "sculk_essence", "gold_seeds", "gold_essence", "lapis_lazuli_seeds", "lapis_lazuli_essence", "diamond_seeds", "diamond_essence", "emerald_seeds", "emerald_essence", "netherite_seeds", "netherite_essence", "prismarine_seeds", "prismarine_essence", "prismarine_agglomeratio", "nature_seeds", "nature_essence", "nature_agglomeratio", "dye_seeds", "dye_essence", "dye_agglomeratio", "nether_seeds", "nether_essence", "nether_agglomeratio", "coral_seeds", "coral_essence", "coral_agglomeratio", "honey_seeds", "honey_essence", "honey_agglomeratio", "end_seeds", "end_essence", "end_agglomeratio", "experience_seeds", "experience_essence", "experience_capsule", "experience_droplet", "soulium_ingot", "soul_glass", "air_seeds", "air_essence", "air_agglomeratio", "earth_seeds", "earth_essence", "earth_agglomeratio", "water_seeds", "water_essence", "water_agglomeratio", "fire_seeds", "fire_essence", "fire_agglomeratio", "soulium_seeds", "soulium_essence", "soulium_dust", "prosperity_gemstone", "soulium_gemstone", "soulium_nugget", "prosperity_shard", "prosperity_nugget", "inferium_gemstone", "inferium_nugget", "prudentium_gemstone", "tertium_gemstone", "imperium_gemstone"]
+ITEMS = ["inferium_seeds", "inferium_essence", "inferium_ingot", "prosperity_ingot", "prudentium_essence", "tertium_essence", "imperium_essence", "supremium_essence", "stone_seeds", "stone_essence", "prosperity_seed_base", "dirt_seeds", "dirt_essence", "wood_seeds", "wood_essence", "ice_seeds", "ice_essence", "deepslate_seeds", "deepslate_essence", "coal_seeds", "coal_essence", "amethyst_seeds", "amethyst_essence", "copper_seeds", "copper_essence", "iron_seeds", "iron_essence", "obsidian_seeds", "obsidian_essence", "nether_quartz_seeds", "nether_quartz_essence", "glowstone_seeds", "glowstone_essence", "redstone_seeds", "redstone_essence", "sculk_seeds", "sculk_essence", "gold_seeds", "gold_essence", "lapis_lazuli_seeds", "lapis_lazuli_essence", "diamond_seeds", "diamond_essence", "emerald_seeds", "emerald_essence", "netherite_seeds", "netherite_essence", "prismarine_seeds", "prismarine_essence", "prismarine_agglomeratio", "nature_seeds", "nature_essence", "nature_agglomeratio", "dye_seeds", "dye_essence", "dye_agglomeratio", "nether_seeds", "nether_essence", "nether_agglomeratio", "coral_seeds", "coral_essence", "coral_agglomeratio", "honey_seeds", "honey_essence", "honey_agglomeratio", "end_seeds", "end_essence", "end_agglomeratio", "experience_seeds", "experience_essence", "experience_capsule", "experience_droplet", "soulium_ingot", "soul_glass", "air_seeds", "air_essence", "air_agglomeratio", "earth_seeds", "earth_essence", "earth_agglomeratio", "water_seeds", "water_essence", "water_agglomeratio", "fire_seeds", "fire_essence", "fire_agglomeratio", "soulium_seeds", "soulium_essence", "soulium_dust", "prosperity_gemstone", "soulium_gemstone", "soulium_nugget", "prosperity_shard", "prosperity_nugget", "inferium_gemstone", "inferium_nugget", "prudentium_gemstone", "tertium_gemstone", "imperium_gemstone", "supremium_gemstone"]
 
 # Items the jar's own models/lang name, with the template each copies. Seeds use
 # a plain item template and place their crop through `place_block`; the two
@@ -826,6 +834,7 @@ ITEM_DECLS = {
     "prudentium_gemstone": {"template": "minecraft:diamond"},
     "tertium_gemstone": {"template": "minecraft:diamond"},
     "imperium_gemstone": {"template": "minecraft:diamond"},
+    "supremium_gemstone": {"template": "minecraft:diamond"},
     "inferium_nugget": {"template": "minecraft:iron_nugget"},
 }
 
@@ -985,6 +994,8 @@ LANG = {
     "item.mysticalagriculture.tertium_gemstone": "Tertium Gemstone",
     "block.mysticalagriculture.imperium_growth_accelerator": "Imperium Growth Accelerator",
     "item.mysticalagriculture.imperium_gemstone": "Imperium Gemstone",
+    "block.mysticalagriculture.supremium_growth_accelerator": "Supremium Growth Accelerator",
+    "item.mysticalagriculture.supremium_gemstone": "Supremium Gemstone",
 }
 
 FARMLAND_BLOCK = {"template": "minecraft:farmland", "item": True}
@@ -2685,6 +2696,7 @@ MATERIAL_TOOL_TAGS = {
         "prudentium_growth_accelerator",
         "tertium_growth_accelerator",
         "imperium_growth_accelerator",
+        "supremium_growth_accelerator",
     ],
     "data/minecraft/tags/block/needs_stone_tool.json": [
         "soulium_ingot_block",
@@ -3157,6 +3169,34 @@ IMPERIUM_GEMSTONE_RECIPE = {
     "result": {"id": f"{MOD}:imperium_gemstone", "count": 1},
 }
 
+# The supremium growth accelerator (slice 49): ModBlocks.java:80
+# `new GrowthAcceleratorBlock(45, CropTier.FIVE.getTextColor())` - the same
+# GrowthAcceleratorBlock class (the range 45 lives in the Rust runtime, not in
+# the content). The jar's data: recipe/supremium_growth_accelerator.json is
+# ESE/SDS/ESE (E supremium essence, S c:stones, D supremium gemstone) -> 3, its
+# loot table drops itself, and its centre item, supremium_gemstone, is the jar's
+# shapeless prosperity gemstone + 2 supremium essence.
+SUPREMIUM_GROWTH_ACCELERATOR_RECIPE = {
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["ESE", "SDS", "ESE"],
+    "key": {
+        "E": f"{MOD}:supremium_essence",
+        "S": "#c:stones",
+        "D": f"{MOD}:supremium_gemstone",
+    },
+    "result": {"id": f"{MOD}:supremium_growth_accelerator", "count": 3},
+}
+
+SUPREMIUM_GEMSTONE_RECIPE = {
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        f"{MOD}:prosperity_gemstone",
+        f"{MOD}:supremium_essence",
+        f"{MOD}:supremium_essence",
+    ],
+    "result": {"id": f"{MOD}:supremium_gemstone", "count": 1},
+}
+
 
 def generated() -> dict[str, bytes]:
     """Every file the carry writes beyond the verbatim jar bytes."""
@@ -3622,6 +3662,29 @@ def generated() -> dict[str, bytes]:
     )
     files[f"data/{MOD}/recipe/imperium_gemstone.json"] = _json(
         IMPERIUM_GEMSTONE_RECIPE
+    )
+    # Supremium accelerator (slice 49): the same block declaration (one
+    # GrowthAcceleratorBlock class), its self-drop, item definition and the jar's
+    # two recipes (the accelerator, and the gemstone its centre reads).
+    files[f"data/{MOD}/horizon/block/supremium_growth_accelerator.json"] = _json(
+        GROWTH_ACCELERATOR_BLOCK
+    )
+    files[f"data/{MOD}/loot_table/blocks/supremium_growth_accelerator.json"] = _json(
+        self_loot("supremium_growth_accelerator")
+    )
+    files[f"assets/{MOD}/items/supremium_growth_accelerator.json"] = _json(
+        {
+            "model": {
+                "type": "minecraft:model",
+                "model": f"{MOD}:item/supremium_growth_accelerator",
+            }
+        }
+    )
+    files[f"data/{MOD}/recipe/supremium_growth_accelerator.json"] = _json(
+        SUPREMIUM_GROWTH_ACCELERATOR_RECIPE
+    )
+    files[f"data/{MOD}/recipe/supremium_gemstone.json"] = _json(
+        SUPREMIUM_GEMSTONE_RECIPE
     )
     return files
 

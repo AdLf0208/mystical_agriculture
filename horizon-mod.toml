@@ -4,6 +4,13 @@
 # content (the crop, its seeds, essence and ingots, their models, textures, recipes, loot).
 id = "mysticalagriculture"
 name = "Mystical Agriculture"
+# 0.2.46 (slice 49): the supremium growth accelerator - the same scheduled-tick
+# machine as the lower five at tier 5
+# (ModBlocks.java:80 `new GrowthAcceleratorBlock(45, CropTier.FIVE.getTextColor())`),
+# so its scanned column is 2..=47 above it (runtime::accelerator_range). Its
+# centre ingredient, the supremium gemstone (prosperity gemstone + 2 supremium
+# essence), is carried with it. The awakened supremium accelerator stays blocked
+# on awakened_supremium_essence (the awakening-altar machine is not ported).
 # 0.2.45 (slice 48): the imperium growth accelerator - the same scheduled-tick
 # machine as the inferium, prudentium and tertium ones at tier 4
 # (ModBlocks.java:79 `new GrowthAcceleratorBlock(36, CropTier.FOUR.getTextColor())`),
@@ -229,7 +236,7 @@ name = "Mystical Agriculture"
 # fire_agglomeratio (2x2 lava bucket + gravel + dirt + clay ball), and the
 # jar's six fire-essence conversions are carried (lava bucket, sand, red sand,
 # flint, tuff, soul sand).
-version = "0.2.45"
+version = "0.2.46"
 description = """A port of Mystical Agriculture for Horizon: the inferium crop and the essence loop
 around it. Inferium seeds plant mysticalagriculture:inferium_crop on farmland, it grows through
 the wheat template's ages 0..7 on random ticks, and a harvest drops the jar's own essence and
@@ -268,13 +275,13 @@ ores'.
 The inferium material chain is included: the inferium block, ingot block and
 gemstone block (each drops itself), the inferium gemstone and nugget, and the
 storage/uncraft, gemstone and nugget recipes with their conventional tags.
-The inferium, prudentium, tertium and imperium growth accelerators are included: on their
+The inferium, prudentium, tertium, imperium and supremium growth accelerators are included: on their
 scheduled tick each steps the first bonemealable block in the column above it
-(9, 18, 27 and 36 blocks), crafted from essence, stones and a gemstone; the
-prudentium, tertium and imperium gemstones (prosperity gemstone + 2 essence) are carried
+(9, 18, 27, 36 and 45 blocks), crafted from essence, stones and a gemstone; the
+prudentium, tertium, imperium and supremium gemstones (prosperity gemstone + 2 essence) are carried
 with them.
 The ~120 other crops, cruxes, the remaining machines (infuser,
-reprocessor, seed reprocessor, the supremium and awakened supremium growth accelerators), tools, armour and mob souls are recorded
+reprocessor, seed reprocessor, the awakened supremium growth accelerator), tools, armour and mob souls are recorded
 gaps."""
 authors = ["BlakeBr0", "AdLf0208"]
 # MIT, read from the jar's META-INF/neoforge.mods.toml and the upstream LICENSE; rank 0.

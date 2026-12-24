@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mysticalagriculture:supremium_growth_accelerator"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mysticalagriculture:blocks/supremium_growth_accelerator"
+}

@@ -28,8 +28,8 @@ their crafts), the inferium ore pair (inferium ore and deepslate inferium ore)
 and the inferium material chain (storage blocks, gemstone/nugget and their
 crafts), plus the inferium, prudentium, tertium and imperium growth accelerators - the
 port's machines, plain blocks with a self-rescheduling scheduled tick that step
-the first bonemealable block in the column above them (9, 18, 27 and 36 blocks;
-the prudentium, tertium and imperium gemstones are carried with their recipes)
+the first bonemealable block in the column above them (9, 18, 27, 36 and 45 blocks;
+the prudentium, tertium, imperium and supremium gemstones are carried with their recipes)
 (the iron, nether quartz,
 glowstone, redstone, gold, lapis, diamond and emerald seed recipes read
 `#c:...` tags, declared by this package as 26.3 ships no `c` tags; prismarine's,
@@ -45,7 +45,7 @@ mysticalagriculture.hmod        # the deliverable, built by `cargo horizon-mod b
   Cargo.toml                    # one crate; depends on horizon-mod-api from .horizon/sdk/
   src/lib.rs                    # the one impl Hooks: register, component_types, the ingredient hooks + loot_drops
   src/support.rs                # the crop's BlockPart (bone meal) and the loot hook's glue
-  src/runtime.rs                # the pure rules (24 tests), no game types
+  src/runtime.rs                # the pure rules (26 tests), no game types
   assets/mysticalagriculture/   # models, textures, blockstate, item definitions, lang
   data/mysticalagriculture/     # block/item declarations, recipes, the fallback loot table
   LICENSE, LICENSE-NOTICE.md, README.md
