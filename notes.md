@@ -5848,3 +5848,132 @@ Skills: superpowers/using-superpowers,writing-plans,test-driven-development,syst
 Visual: screenshots read-open 38 frame(s), sha256 6f3c40ba82c8bdf73fbe2eca307199644714e07b4e6845f145f917669b89458b (imperium-growth-accelerator; the other 37 hashes are in shots-51672015421/VERDICT-run-51672015421.txt), verdict recorded (all 38 frames read-open: imperium-growth-accelerator.png shows the blue tier-4 accelerator block face under the crosshair with farmland and the crop above it, the held pickaxe and the HUD - consistent with the parsed "accelerated age 2 > control age 0; the crop 39 above stayed 0" and the 1-of-itself break; tertium/prudentium/growth-accelerator.png show the red, green and yellow-green lower tiers the same way; the 30 crop frames each show one mature age-7 flower over the green stem on the wet farmland plot with HUD and harness feedback; inferium-material-block/inferium-ore/prosperity-ore/soulium-ore show the placed block or ore under the crosshair with the Diamond Pickaxe and the matching "Changed the block at x, 120, z" chat line; the red "Could not set the block" lines are plot-refill attempts against occupied cells, not assertion failures; no frame contradicts a parsed assertion), PNGs deleted
 
 CI: backend=github (ROUTE_DECISION backend=github kind=full run=51672015421 runner_label=ubuntu-24.04); single backend: no other backend tried (the earlier red run 51667826358 and harness-cell run 51669712444 ran on the same backend and were product/harness reds, not backend failures)
+
+CF: published as PR 3973 (https://github.com/horizon-rust/horizon-mods/pull/3973) with 0.2.45 head; ROUTE_DECISION backend=cloudflare kind=release_validation_result mod=mysticalagriculture version=0.2.45 build=887dd6c9-3a4a-456a-a3a0-86b6286d8a3b trigger=push_event outcome=success version_id=6c331ea0-54ab-44fb-b872-e9b64062cead sha256=3e6c8c0380c0227757cccefa55b9b04de4c04dd8787838715d43a23c303f6015 size=363829
+BUILD_UUID=887dd6c9-3a4a-456a-a3a0-86b6286d8a3b
+VERSION_ID=6c331ea0-54ab-44fb-b872-e9b64062cead
+LIVE_VALIDATION=PASS mod=mysticalagriculture version=0.2.45 sha256=3e6c8c0380c0227757cccefa55b9b04de4c04dd8787838715d43a23c303f6015 size_bytes=363829
+EXIT:0
+
+## Slice 49 - the supremium growth accelerator (0.2.46)
+
+*Gate (log: `ports/_shared/evidence/mysticalagriculture/repin-ee172b7/gate-supremium-accelerator.log`).*
+The brief `var/migration/brief-next-hy4-mysticalagriculture.md` still named the imperium
+accelerator (0.2.45), but this port's own notes tail (slice 48) shows that family already
+implemented, hosted-proved (run 51672015421), published (PR #3973) and Cloudflare-validated.
+The open row is slice 48's coverage table: "the higher accelerators (supremium 45,
+awakened supremium 54) | not ported - later machines", and its changelog "The supremium
+and awakened supremium accelerators stay gaps." Licence MIT rank 0 (`licence-gate.py` exit 0:
+"mysticalagriculture: MIT  status=ported -> dispatchable"); `dispatch-gate.py` exit 0
+("OURS on main (status=ported): publish an Update, never an Add"). Manifest already named
+the live pin `ee172b7b26…`/`4b21053b…` (game 26.4.1) -> **no recut**. Registry `main` head
+at the gate: **0.2.45** (sha256 `3e6c8c03…6015`, the delivered bytes), **no open submit PR**
+-> **0.2.46 verified unused** before the bump. No other live session owned the port.
+
+*Jar re-derivation (do-not-invent rule).* Upstream clone
+(`ports/_shared/upstream/mysticalagriculture`, Release 8.0.29) and the exact ATM10 jar
+(`MysticalAgriculture-1.21.1-8.0.29.jar`, sha1 `4a774506…`) read fresh:
+`ModBlocks.java:80` `SUPREMIUM_GROWTH_ACCELERATOR = register("supremium_growth_accelerator",
+() -> new GrowthAcceleratorBlock(45, CropTier.FIVE.getTextColor()))`;
+`GrowthAcceleratorBlock.java` is the same class as the lower four (extends
+`BaseBlock(STONE, 5.0F, 8.0F, true)`, no block entity; `tick` scans
+`betweenClosed(pos.above(2), pos.offset(0, range + 2, 0))` -> y+2..=y+47 for range 45;
+`getTickRate` unchanged). Jar data: `recipe/supremium_growth_accelerator.json` is
+`ESE/SDS/ESE` (E supremium essence, S `c:stones`, D supremium gemstone) -> **3**;
+`recipe/supremium_gemstone.json` is shapeless prosperity gemstone + 2 supremium essence;
+`loot_table/blocks/supremium_growth_accelerator.json` drops the block itself; blockstate
+one stateless `cube_all` variant; `mineable/pickaxe` member, no `needs_*_tool`.
+The `_static` model siblings are referenced by nothing upstream and are not carried.
+No upstream defect found in this family.
+
+*Scope boundary.* `ModBlocks.java:81` `AWAKENED_SUPREMIUM_GROWTH_ACCELERATOR` (range 54)
+is **blocked(awakened_supremium_essence not ported)**: its recipe and gemstone need
+`mysticalagriculture:awakened_supremium_essence`, which requires the unported awakening
+altar, so carrying the block would create unobtainable dead content.
+
+*Product change.* `runtime` gained `SUPREMIUM_GROWTH_ACCELERATOR`,
+`SUPREMIUM_GROWTH_ACCELERATOR_RANGE = 45` and the table row in `accelerator_range`;
+`support.rs` added the `Ids` field, resolved it and registered the same `Accelerator`
+BlockPart (range read back from the ticking block's state, as for the lower tiers).
+Content via `tools/carry_content.py` (red: `--check` 15 pending; green: **988 files,
+0 pending**, jar sha1 `4a774506…`; `tools/data_shape.py --data data` **250/250**):
+the supremium accelerator (block declaration, item definition, blockstate/models/texture,
+self-drop table, recipe) and the supremium gemstone (item, model, texture, declaration,
+recipe); `data/minecraft/tags/block/mineable/pickaxe` gained the accelerator.
+`README.md` and the manifest description were updated for the new tier.
+
+*TDD red (hosted, harness first).* The two new supremium runtime tests
+(`the_supremium_accelerator_scans_a_column_two_to_forty_seven_blocks_above`,
+`each_accelerator_tier_reads_its_own_range` extended with the supremium row), the
+supremium e2e phase and the three craft cases were pushed with no product change.
+Run **51682868145** @ `0c966e2` (`ROUTE_DECISION backend=github kind=full
+runner_label=ubuntu-24.04`), conclusion **failure**: `fmt EXIT:0`,
+`unit EXIT:101` - `test result: FAILED. 24 passed; 2 failed`, exactly those two
+(`left: None, right: Some(45)` and `the supremium accelerator block has a range`);
+e2e skipped by `needs: ladder`. Evidence:
+`ports/_shared/evidence/github-actions-probes/mysticalagriculture/run-51682868145/full-red.log`.
+
+*Hosted proof (Tier G primary; green, ee172b7 / 26.4.1).* The first green dispatch
+attempt was refused admission (`queue-backlog`, running 14/20 queued 21/20); after the
+backlog dropped to 19 the dispatch was admitted: `ROUTE_DECISION backend=github kind=full
+runner_label=ubuntu-24.04`, `ROUTE_ADMISSION backend=github allowed=yes reason=github-ok
+(running 15/20 queued 19/20)`. Run **51684138152** @ `5da92b7`, conclusion **success**,
+both jobs success, `SHOT_GATE=PASS frames=39`: ladder fmt `EXIT:0`, unit **26 passed**,
+clippy **0 warnings** (`EXIT:0`), package build x2 (`BUILD_CMP=identical`, both sha256
+`1f408732…`), `CHECK_EXIT=0`, `FITS_EXIT=0` (`ee172b7 made for`), native-build `EXIT:0`,
+prepare `EXIT:0`. Exact parsed lines: `supremium growth accelerator PASS: accelerated age
+2 > control age 0; the crop 48 above stayed 0`;
+`{"scenario":"supremium growth accelerator plain","block":"minecraft:air","block_before":"mysticalagriculture:supremium_growth_accelerator","drops":{"mysticalagriculture:supremium_growth_accelerator":1}}`
+with `supremium growth accelerator break PASS: dropped exactly 1 of itself`; the craft
+cases `supremium growth accelerator: 4 essence + 4 stone + 1 gemstone -> 3`, a wrong-centre
+control -> null, `1 prosperity gemstone + 2 supremium essence -> supremium_gemstone`;
+final `PASS:` + `EXIT:0`. Inverted SELFTEST leg `EXIT:1` (the supremium assertion is the
+first inverted one): `(selftest, must fail) asserting the crop above the supremium
+accelerator advanced` then `FAIL: the crop above the supremium accelerator advanced to 2
+(selftest expects 0); observed ages: accelerated=2 control=0 far=0`. Mirrored:
+`ports/_shared/evidence/github-actions-probes/mysticalagriculture/run-51684138152/`;
+accepted logs at `ports/_shared/evidence/mysticalagriculture/repin-ee172b7/e2e-{default,selftest}-51684138152.log`.
+
+*Package duty.* The hosted workflow built the package twice byte-identically
+(`BUILD_CMP=identical`, both sha256 `1f408732…`, SDK pin `ee172b7b26…`) and
+`gh-slice.sh mirror` deployed that verified artifact to the port root:
+**0.2.46, 368,752 B, sha256
+`1f40873250311f26531556a3b9d53331c1e00bd3dc871219e8128dbf15f6d328`** (997 entries;
+inner `horizon-mod.toml` and `Cargo.toml` both 0.2.46; hosted check/fits `EXIT:0`).
+No README drift: the branch README was synced before dispatch, so `verify-sdk-package.py`
+reads "package matches the tree" (1/1, 26 tests, clippy 0 warnings).
+
+*Coverage added (this slice's families).*
+
+| Family | Status |
+|---|---|
+| supremium accelerator block: places, schedules its own tick, accelerates the first bonemealable cell of the 2..=47 column | tested - native leg |
+| per-tier range: supremium scans 45 (y+2..=47) while inferium keeps 9, prudentium 18, tertium 27 and imperium 36 | tested - unit + native leg |
+| acceleration differential: the crop above advanced to 2 while the no-accelerator control stayed 0 (random ticks off) | tested - native leg |
+| range control: a crop 48 blocks above the supremium accelerator stayed 0 | tested - native leg |
+| self-drop: survival pickaxe break -> exactly 1 supremium_growth_accelerator | tested - native leg |
+| recipe ESE/SDS/ESE (supremium essence + `c:stones` + supremium gemstone) -> 3, with a wrong-centre control | tested - craft_check |
+| supremium gemstone (prosperity gemstone + 2 supremium essence) and the accelerator's item model/texture | tested - craft_check |
+| the jar's exact `randomTick` of the target | not expressible - `block_random_tick` needs a `ServerHost`; the port advances one age step (deviation recorded in Slice 45) |
+| awakened supremium accelerator (range 54) | blocked(awakened_supremium_essence not ported) |
+| accelerator tooltip (the range text) | not ported - client tooltip |
+| patchouli growth-accelerators entry | not ported - the guide is a gap |
+
+Changelog 0.2.46 (for the publication): the supremium growth accelerator. Same scheduled-tick
+machine as the lower five at range 45 (the tier's own column, y+2..=47), crafted from
+supremium essence, stones and a supremium gemstone (three at a time); the supremium gemstone
+(prosperity gemstone + 2 supremium essence) is carried with it. The awakened supremium
+accelerator stays blocked on awakened supremium essence (the awakening altar is not ported).
+
+Skills: superpowers/using-superpowers,writing-plans,test-driven-development,systematic-debugging,verification-before-completion; BeautifulRust/rust-best-practices (the supremium range table row and its two tests in runtime.rs, the Accelerator part registration in support.rs)
+
+Visual: screenshots read-open 39 frame(s), sha256 5b5443ec88d38b9b40716c716f245ab8917c043d38d5be1473a720f906c185f9 (supremium-growth-accelerator; the other 38 hashes are in shots-51684138152/VERDICT-run-51684138152.txt), verdict recorded (all 39 frames read-open: supremium-growth-accelerator.png shows the dark-red tier-5 accelerator face at 58,120,2 with the pickaxe and HUD, matching the parsed acceleration and 1-of-itself break; the four lower accelerator frames show tier-4 blue, tier-3 orange-red, tier-2 green and tier-1 yellow-green faces; the five ore/block frames and 30 crop frames show their placed blocks / mature age-7 flowers over wet farmland with the HUD; frame-quality notes only: coal dark under the dragon, redstone veiled by magenta dragon particles, emerald/experience flowers cut by the frame edge, inferium-material-block dark; no frame contradicts a parsed assertion), PNGs deleted
+
+CI: backend=github (ROUTE_DECISION backend=github kind=full run=51684138152 runner_label=ubuntu-24.04); single backend: no other backend tried (the red run 51682868145 ran on the same backend and was a product red, not a backend failure; the first green dispatch was refused admission on queue backlog and re-dispatched on the same backend once the backlog dropped)
+
+## Next slice
+
+- **Family:** the awakened supremium growth accelerator is blocked on awakened supremium essence; the next workable machines family is the awakening altar chain (`awakened_supremium_essence`, `awakened_supremium` crop/essence/seeds and the altar's other inputs) if its scheduled-tick shape is expressible, or a re-check of `blocked(awakened_supremium_essence not ported)` at the next pin.
+- **Exact gap line:** slice 49's coverage row `awakened supremium accelerator (range 54) | blocked(awakened_supremium_essence not ported)` plus the machines row of the Gaps bullet (infuser, reprocessor, seed reprocessor, soul jars, essence vessel, spawner).
+- **Tier fit:** content/machines; `accelerator_range` already has the awakened tier's table slot to add (54), and its assets/recipe/loot follow the supremium pattern, but the acquisition path needs the awakening-altar machine.
+- **In-game assertion (when unblocked):** setblock `mysticalagriculture:awakened_supremium_growth_accelerator` with a crop 2 cells above it on farmland, random ticks off, fixed `ctl wait`, assert the crop's parsed age advanced while a no-accelerator control stayed 0 and a crop 57 blocks above it stayed 0 (range 54 scans 2..=56, so the 48-offset supremium control is now inside); break it and assert exactly 1 of itself drops; `SELFTEST=1` expects no acceleration and must fail EXIT:1 naming the observed ages.

@@ -2895,6 +2895,42 @@ def main():
                   "mysticalagriculture:tertium_essence"),
     )
 
+    # The supremium growth accelerator (slice 49): ModBlocks.java:80
+    # `new GrowthAcceleratorBlock(45, …)`; the jar's
+    # recipe/supremium_growth_accelerator.json is ESE/SDS/ESE (E supremium essence,
+    # S c:stones, D supremium gemstone) -> 3.
+    pattern_case(
+        "supremium growth accelerator: 4 essence + 4 stone + 1 gemstone -> 3",
+        ["ESE", "SDS", "ESE"],
+        {"E": "mysticalagriculture:supremium_essence",
+         "S": "minecraft:stone",
+         "D": "mysticalagriculture:supremium_gemstone"},
+        "mysticalagriculture:supremium_growth_accelerator",
+        3,
+    )
+    pattern_case(
+        "supremium growth accelerator: a wrong centre -> nothing",
+        ["ESE", "SDS", "ESE"],
+        {"E": "mysticalagriculture:supremium_essence",
+         "S": "minecraft:stone",
+         "D": "mysticalagriculture:inferium_gemstone"},
+    )
+    # The gemstone the accelerator's recipe takes: the jar's
+    # recipe/supremium_gemstone.json is shapeless
+    # (prosperity gemstone + 2 supremium essence).
+    check(
+        "1 prosperity gemstone + 2 supremium essence -> supremium_gemstone",
+        [("mysticalagriculture:prosperity_gemstone", 1),
+         ("mysticalagriculture:supremium_essence", 2)],
+        [("mysticalagriculture:prosperity_gemstone", ["100"]),
+         ("mysticalagriculture:supremium_essence", ["101", "102"])],
+        "mysticalagriculture:supremium_gemstone",
+        1,
+        take=True,
+        consumed=("mysticalagriculture:prosperity_gemstone",
+                  "mysticalagriculture:supremium_essence"),
+    )
+
     # The imperium growth accelerator (slice 48): ModBlocks.java:79
     # `new GrowthAcceleratorBlock(36, …)`; the jar's
     # recipe/imperium_growth_accelerator.json is ESE/SDS/ESE (E imperium essence,
@@ -3011,6 +3047,8 @@ def main():
           "tertium_growth_accelerator (4 essence + 4 stone + 1 gemstone -> 3), "
           "imperium gemstone (prosperity gemstone + 2 imperium essence), "
           "imperium_growth_accelerator (4 essence + 4 stone + 1 gemstone -> 3), "
+          "supremium gemstone (prosperity gemstone + 2 supremium essence), "
+          "supremium_growth_accelerator (4 essence + 4 stone + 1 gemstone -> 3), "
           "fire_agglomeratio (lava bucket + gravel + dirt + clay ball 2x2), "
           "fire_seeds (shaped, material mysticalagriculture:fire_agglomeratio, elemental E inferium_essence), "
           "fire essence -> lava bucket / sand / red sand / flint / tuff / soul sand, "
